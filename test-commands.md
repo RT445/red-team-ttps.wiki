@@ -44,6 +44,15 @@ curl -H "Authorization: Bearer $TOKEN222" \
 curl -H "Authorization: Bearer $TOKEN222" \
 "https://management.azure.com/subscriptions/YOUR_SUBSCRIPTION_ID/providers/Microsoft.Network/networkSecurityGroups?api-version=2021-05-01"
 
+curl -H "Authorization: Bearer $TOKEN222" \
+"https://management.azure.com/subscriptions/SUBSCRIPTION_ID/providers/Microsoft.Authorization/roleAssignments?api-version=2015-07-01"
+
+curl -H "Authorization: Bearer $TOKEN222" \
+"https://management.azure.com/subscriptions/SUBSCRIPTION_ID/providers/Microsoft.ClassicCompute/virtualMachines?api-version=2016-04-01"
+
+curl -H "Authorization: Bearer $TOKEN222" \
+"https://management.azure.com/tenants?api-version=2020-01-01"
+
                                                                                                                                                                                        
 
 
