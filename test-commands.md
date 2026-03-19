@@ -31,7 +31,20 @@ curl -H "Authorization: Bearer $TOKEN" \
 curl -H "Authorization: Bearer $TOKEN" \
 "https://management.azure.com/subscriptions/YOUR_SUBSCRIPTION_ID/resources?\$filter=resourceType%20eq%20'Microsoft.KeyVault/vaults'&api-version=2021-04-01"
 
-                                                                                                                                                                                                                      
+  curl -H "Authorization: Bearer $TOKEN222" \
+"https://management.azure.com/subscriptions/YOUR_SUBSCRIPTION_ID/providers/Microsoft.Storage/storageAccounts?api-version=2021-09-01"
+
+                          
+curl -H "Authorization: Bearer $TOKEN222" \
+"https://management.azure.com/subscriptions/YOUR_SUBSCRIPTION_ID/providers/Microsoft.Compute/virtualMachines?api-version=2021-07-01"
+
+curl -H "Authorization: Bearer $TOKEN222" \
+"https://management.azure.com/subscriptions/YOUR_SUBSCRIPTION_ID/providers/Microsoft.Web/sites?api-version=2021-03-01"
+
+curl -H "Authorization: Bearer $TOKEN222" \
+"https://management.azure.com/subscriptions/YOUR_SUBSCRIPTION_ID/providers/Microsoft.Network/networkSecurityGroups?api-version=2021-05-01"
+
+                                                                                                                                                                                       
 
 
 echo "65794A...[PASTE_FULL_HEX_STRING]" | xxd -r -p
