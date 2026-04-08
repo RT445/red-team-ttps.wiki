@@ -115,3 +115,30 @@ eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IlFaZ045SHFOa0dORU00R2VLY3pEMDJQY1Z2
     "id_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IlFaZ045SHFOa0dORU00R2VLY3pEmMWEtOTFkNy0yYzQ1ZWNkOGRhYzgiLCJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluGmUIxrsNyGxO4MFK9vun0UcRfp3utrZy9SGUP18mjlkHDaCo-Ae_wfuvmwG_P3xAr_XwBio7kDErJEkvImyLcw",
     "client_info": "eyJ1aWQiOiIzYTZmZjc0Ni1jNzEwLTQ5MWEtOTFlMS03OWUyMYy00NjNjLWJiMWYtN2Y1ODI4YmQzZjM2In0"
 }`
+
+
+
+______________________________________________________________________________________
+
+
+set DIRECT_KEY=O53Dz57rq7sQxzRdKj/s6SVoD6pZX6YnQtd63SOF91+AStXx+DRA==
+
+
+az storage container list --account-name vzitnpk20vegzsa --account-key %DIRECT_KEY% -o table
+Name                                         Lease Status    Last Modified
+-------------------------------------------  --------------  -------------------------
+insights-logs-flowlogflowevent                               2025-11-03T18:47:21+00:00
+insights-logs-networksecuritygroupflowevent                  2025-02-25T15:56:02+00:00
+
+
+az storage blob list --container-name insights-logs-flowlogflowevent --account-name vzitnpk20vegzsa --account-key %DIRECT_KEY% -o table
+
+
+
+
+
+
+
+
+
+
