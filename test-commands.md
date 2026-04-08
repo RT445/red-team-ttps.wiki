@@ -151,7 +151,7 @@ az storage blob list --container-name insights-logs-flowlogflowevent --account-n
 
 
 
-az storage blob download --account-name vzitnpk20vegzsa --account-key $DIRECT_KEY$ --container-name insights-logs-flowlogflowevent --name "flowLogResourceID=/CBB7F067-23BA-4247-B995-6E6848E0EEC3_NETWORKWATCHERRG/NETWORKWATCHER_EASTUS2_VZ-IT-NP-K20V-DEV-EASTUS2-VNET-FLOWLOG/y=2026/m=04/d=08/h=07/m=00/macAddress=000D3A02D3E9/PT1H.json" --file exfil.json
+`az storage blob download --account-name vzitnpk20vegzsa --account-key $DIRECT_KEY$ --container-name insights-logs-flowlogflowevent --name "flowLogResourceID=/CBB7F067-23BA-4247-B995-6E6848E0EEC3_NETWORKWATCHERRG/NETWORKWATCHER_EASTUS2_VZ-IT-NP-K20V-DEV-EASTUS2-VNET-FLOWLOG/y=2026/m=04/d=08/h=07/m=00/macAddress=000D3A02D3E9/PT1H.json" --file exfil.json`
 
 
 
