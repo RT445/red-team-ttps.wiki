@@ -134,6 +134,13 @@ insights-logs-networksecuritygroupflowevent                  2025-02-25T15:56:02
 
 az storage blob list --container-name insights-logs-flowlogflowevent --account-name vzitnpk20vegzsa --account-key %DIRECT_KEY% -o table
 
+`az storage blob list \`
+  `--account-name vzitnpk20vegzsa \`
+  `--account-key "$DIRECT_KEY" \`
+  `--container-name insights-logs-flowlogflowevent \`
+  `--query "[].{BlobPath:name, Size:properties.contentLength, LastModified:properties.lastModified}" \`
+  `-o table`
+
 
 
 
