@@ -121,7 +121,8 @@ eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IlFaZ045SHFOa0dORU00R2VLY3pEMDJQY1Z2
 ______________________________________________________________________________________
 
 
-set DIRECT_KEY=O53Dz57rq7sQxzRdKj/s6SVoD6pZX6YnQtd63SOF91+AStXx+DRA==
+export DIRECT_KEY=O53Dz57rq7sQxzRdKj/s6SVoD6pZX6YnQtd6GfNjWiydk3Vw4b9W9DAh/6w6h+VChRAIdX3SOF91+AStXx+DRA==
+
 
 
 az storage container list --account-name vzitnpk20vegzsa --account-key %DIRECT_KEY% -o table
