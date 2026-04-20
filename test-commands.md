@@ -223,10 +223,55 @@ az account get-access-token --resource https://management.azure.com/
 `az storage account keys list --account-name vzitnpk20vegzsa --resource-group  vz-it-np-k20v-dev-eastus2-app-rg`
 `set DIRECT_KEY=O53Dz57rq7sQxzRdKj/s6SVoD6pZX6YnQtd6GfNjWiydk3Vw4b9W9DAh/6w6h+VChRAIdX3SOF91+AStXx+DRA==`
 `az storage container list --account-name vzitnpk20vegzsa --account-key %DIRECT_KEY% -o table`
+`az identity list --query "[].{Name:name, Id:id}" -o table`
+`az storage account list --resource-group vz-it-np-k20v-dev-eastus2-storage-rg --query "[].name" -o tsv`
+`az storage account list --resource-group vz-it-np-k20v-dev-westus2-app-rg --query "[].name" -o tsv`
+`az storage container list --account-name vzitnpk20vegzsaapp --auth-mode login --query "[].name" -o tsv`
+`az storage container list --account-name vzitnpk20vegzsarsv --auth-mode login --query "[].name" -o tsv`
+`az storage container list --account-name vzitnpk20vwgzsa --auth-mode login --query "[].name" -o tsv`
+`az keyvault list --output table`
+`az storage account list --output table`
+`az keyvault secret list --vault-name vz-it-np-k20v-e-kv --output table`
+`az keyvault secret show --name K20V-SAS --vault-name  vz-it-np-k20v-e-kv --query value`
+`az keyvault secret show --name 8a032c71-9a45-4e67-865d-6a07a247b404-alsheik1968573825aoai --vault-name  vz-it-np-k20v-e-kv --query value`
+`az storage account keys list --account-name vzitnpk20vegzsa --resource-group  vz-it-np-k20v-dev-eastus2-app-rg`
+`set DIRECT_KEY=O53Dz57rq7sQxzRdKj/s6SVoD6pZX6YnQtd6GfNjWiydk3Vw4b9W9DAh/6w6h+VChRAIdX3SOF91+AStXx+DRA==`
+`az storage container list --account-name vzitnpk20vegzsa --account-key %DIRECT_KEY% -o table`
+`az storage blob list --container-name insights-logs-flowlogflowevent --account-name vzitnpk20vegzsa --account-key %DIRECT_KEY% --container-name insights-logs-flowlogflowevent --query "[:10].{BlobPath:name, Size:properties.contentLength}" -o table`
+
 `az storage blob list --container-name insights-logs-flowlogflowevent --account-name vzitnpk20vegzsa --account-key %DIRECT_KEY% --container-name insights-logs-flowlogflowevent --query "[:10].{BlobPath:name, Size:properties.contentLength}" -o table`
 
 
 
+# ARM Token for Listing Resources
+export ARM_TOKEN="<paste_arm_token_here>"
 
+# Key Vault Token for Secrets
+export KV_TOKEN="<paste_kv_token_here>"
+
+# Subscription ID from POC
+export SUB_ID="cbb7f067-23ba-4247-b995-6e6848e0eec3" [cite: 7, 32]
+
+curl -s -X GET -H "Authorization: Bearer $ARM_TOKEN" \
+"https://management.azure.com/subscriptions/$SUB_ID/providers/Microsoft.Compute/virtualMachines?api-version=2023-09-01" | jq
+
+curl -s -X GET -H "Authorization: Bearer $ARM_TOKEN" \
+"https://management.azure.com/subscriptions/$SUB_ID/providers/Microsoft.Storage/storageAccounts?api-version=2023-01-01" | jq
+
+curl -s -X GET -H "Authorization: Bearer $ARM_TOKEN" \
+"https://management.azure.com/subscriptions/$SUB_ID/providers/Microsoft.Authorization/roleAssignments?api-version=2022-04-01" | jq
+
+curl -s -X GET -H "Authorization: Bearer $KV_TOKEN" \
+"https://vz-it-np-k20v-e-kv.vault.azure.net/secrets?api-version=7.4" | jq
+
+curl -s -X GET -H "Authorization: Bearer $KV_TOKEN" \
+"https://vz-it-np-k20v-e-kv.vault.azure.net/secrets/K20V-SAS?api-version=7.4" | jq -r '.value'
+
+# Get Storage-specific token if needed
+export STG_TOKEN=$(az account get-access-token --resource https://storage.azure.com/ --query accessToken -o tsv)
+
+curl -s -X GET -H "Authorization: Bearer $STG_TOKEN" \
+-H "x-ms-version: 2019-12-12" \
+"https://vzitnpk20vegzsa.blob.core.windows.net/insights-logs-flowlogflowevent?restype=container&comp=list"
 
 
